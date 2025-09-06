@@ -101,6 +101,9 @@ func (l *Lexer) NextToken() token.Token{
   case '"':
       tok.Type = token.STRING
       tok.Literal = l.readString()
+  case 0: 
+      tok.Type = token.EOF
+      tok.Literal = ""
   default:
     if isDigit(l.ch) {
       tok.Type = token.NUMBER
